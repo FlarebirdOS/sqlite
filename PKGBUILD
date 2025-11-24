@@ -1,8 +1,14 @@
-pkgname=(sqlite sqlite-tcl sqlite-analyzer lemon sqlite-doc)
+pkgname=(
+    sqlite
+    sqlite-tcl
+    sqlite-analyzer
+    lemon
+    sqlite-doc
+)
 pkgbase=sqlite
-pkgver=3.50.4
+pkgver=3.51.0
 _pkgver=$(printf "%i%.2i%.2i%.2i" ${pkgver//./ })
-pkgrel=1
+pkgrel=2
 pkgdesc="A C library that implements an SQL database engine"
 arch=('x86_64')
 url="https://www.sqlite.org/"
@@ -15,8 +21,8 @@ options=('!emptydirs')
 source=(https://www.sqlite.org/2025/sqlite-src-${_pkgver}.zip
     https://sqlite.org/2025/sqlite-doc-${_pkgver}.zip
     sqlite-lemon-system-template.patch)
-sha256sums=(b7b4dc060f36053902fb65b344bbbed592e64b2291a26ac06fe77eec097850e9
-    f8a03cf461500310c7a785c9d6f86121ac9465601982cdcac6de0c5987dbfc2f
+sha256sums=(5330719b8b80bf563991ff7a373052943f5357aae76cd1f3367eab845d3a75b7
+    e3e34071547273ce029586460d33e2536ec46f7faa8afe0a6e99753933151976
     ce0083835e458236c83d4f74ad398816e29859cd2f940c7aad9080835b50dcec)
 
 prepare() {
@@ -104,11 +110,6 @@ package_sqlite-tcl() {
 
     install -m755 -d ${pkgdir}/usr/bin
     install -m755 sqlite3_checker sqltclsh ${pkgdir}/usr/bin/
-
-    # install manpage
-    install -m755 -d ${pkgdir}/usr/share/man/mann
-    install -m644 autoconf/tea/doc/sqlite3.n ${pkgdir}/usr/share/man/mann/
-
 }
 
 package_sqlite-analyzer() {
